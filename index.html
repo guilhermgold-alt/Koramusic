@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KORA | Sua História. Sua Música.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Poppins', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                black: '#0a0a0a',
+                gold: {
+                  light: '#FDE047',
+                  DEFAULT: '#FACC15',
+                  dark: '#EAB308'
+                },
+                gray: {
+                  light: '#262626',
+                  DEFAULT: '#171717',
+                  dark: '#0f0f0f'
+                }
+              }
+            },
+            borderRadius: {
+              'premium': '20px',
+            },
+            animation: {
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'sound-bar': 'sound-bar 1.2s ease-in-out infinite alternate',
+              'float': 'float 6s ease-in-out infinite',
+              'marquee': 'marquee 30s linear infinite',
+            },
+            keyframes: {
+              'sound-bar': {
+                '0%': { height: '20%' },
+                '100%': { height: '100%' },
+              },
+              'float': {
+                '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                '50%': { transform: 'translateY(-20px) rotate(1deg)' },
+              },
+              'marquee': {
+                '0%': { transform: 'translateX(0)' },
+                '100%': { transform: 'translateX(-50%)' }
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #0a0a0a;
+        color: #ffffff;
+        overflow-x: hidden;
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, #FDE047 0%, #FACC15 50%, #EAB308 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .bg-glass {
+        background: rgba(10, 10, 10, 0.6);
+        backdrop-filter: blur(20px);
+      }
+      
+      /* Noise Texture Overlay */
+      .noise-overlay::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+        opacity: 0.07;
+        pointer-events: none;
+        z-index: 9999;
+      }
+
+      /* EFEITO LUZES DESCENDO - TURBO */
+      .lines {
+        pointer-events: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 100%;
+        margin: auto;
+        width: 90vw;
+        z-index: 1;
+      }
+      .line {
+        position: absolute;
+        width: 1px;
+        height: 100%;
+        top: 0;
+        left: 50%;
+        background: rgba(255, 255, 255, 0.03);
+        overflow: hidden;
+      }
+      .line::after {
+        content: "";
+        display: block;
+        position: absolute;
+        height: 15vh;
+        width: 100%;
+        top: -50%;
+        left: 0;
+        background: linear-gradient(to bottom, transparent, #FACC15);
+        animation: drop 5s 0s infinite;
+        animation-fill-mode: forwards;
+        animation-timing-function: cubic-bezier(0.4, 0.26, 0, 0.97);
+      }
+      .line:nth-child(1) { margin-left: -30%; }
+      .line:nth-child(1)::after { animation-delay: 2s; }
+      .line:nth-child(2) { margin-left: -10%; }
+      .line:nth-child(2)::after { animation-delay: 2.5s; }
+      .line:nth-child(3) { margin-left: 10%; }
+      .line:nth-child(3)::after { animation-delay: 3s; }
+      .line:nth-child(4) { margin-left: 30%; }
+      .line:nth-child(4)::after { animation-delay: 3.5s; }
+
+      @keyframes drop {
+        0% { top: -50%; opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { top: 110%; opacity: 0; }
+      }
+
+      /* CARROSSEL LINEAR - SPOTIFY STYLE */
+      .marquee-container {
+        display: flex;
+        overflow: hidden;
+        user-select: none;
+        gap: 40px;
+        mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+      }
+      .marquee-content {
+        display: flex;
+        gap: 40px;
+        white-space: nowrap;
+        animation: marquee 40s linear infinite;
+      }
+
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: #0a0a0a; }
+      ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+      ::-webkit-scrollbar-thumb:hover { background: #FACC15; }
+
+      #tubesCanvasHero {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.6;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.2.4",
+    "react-dom": "https://esm.sh/react-dom@19.2.4",
+    "gsap": "https://esm.sh/gsap@3.12.2",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.2/ScrollTrigger",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "gsap/": "https://esm.sh/gsap@^3.14.2/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="noise-overlay">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
